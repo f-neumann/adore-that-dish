@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adore that Dish – Restaurant Menu Scanner &amp; Meal Journal for iPhone</title>
+    <meta name="description" content="Adore that Dish lets you scan restaurant menus with your camera, log meals with star ratings and photos, and discover great food nearby. Free on the App Store.">
+    <meta name="keywords" content="Adore that Dish, restaurant menu scanner, meal journal iPhone, menu OCR, dining log, food app iOS">
+    <meta name="author" content="Frank Neumann">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Adore that Dish – Restaurant Menu Scanner &amp; Meal Journal">
+    <meta property="og:description" content="Scan menus, log meals, track your favourites. A personal dining journal for iPhone.">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "Adore that Dish",
+        "description": "Restaurant menu scanner and meal journal for iPhone. Scan menus with your camera, log meals with ratings and photos, and find great restaurants nearby.",
+        "applicationCategory": "FoodApplication",
+        "operatingSystem": "iOS 18.0+",
+        "publisher": {
+            "@type": "Person",
+            "name": "Frank Neumann",
+            "email": "support@adorethatdish-app.fneumann.com"
+        }
+    }
+    </script>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --coral:       #E07060;
+            --coral-dark:  #C45A4A;
+            --coral-glow:  rgba(224,112,96,0.2);
+            --cream:       #FFF8F2;
+            --cream-mid:   #F5EDE3;
+            --cream-dark:  #EDE0D4;
+            --text:        #3A2218;
+            --dim:         #8A6A5A;
+            --border:      #E0CEBF;
+            --card-bg:     #FDF5EE;
+            --font-sans:   -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--cream);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* ── Nav ── */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,248,242,0.95);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            height: 56px;
+        }
+        .nav-brand {
+            color: var(--coral);
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--dim);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--coral); }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dim);
+            font-size: 22px;
+            padding: 4px 8px;
+            line-height: 1;
+        }
+
+        /* ── Sections ── */
+        section { padding: 88px 24px; }
+        .inner { max-width: 920px; margin: 0 auto; }
+        section:nth-of-type(even) { background: var(--cream-mid); }
+
+        h2 {
+            color: var(--coral);
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            color: var(--text);
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin: 32px 0 10px;
+        }
+
+        p { margin-bottom: 14px; color: var(--dim); }
+        p:last-child { margin-bottom: 0; }
+        p strong { color: var(--text); }
+
+        a { color: var(--coral); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ── Hero ── */
+        #home {
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 24px 60px;
+            background: linear-gradient(160deg, #FFF8F2 0%, #FBF0E6 60%, #F5E6D8 100%);
+        }
+        .hero { max-width: 620px; margin: 0 auto; }
+
+        .hero-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 26px;
+            margin: 0 auto 28px;
+            display: block;
+            box-shadow: 0 8px 32px rgba(200,90,74,0.25), 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .hero-title {
+            font-size: clamp(36px, 9vw, 72px);
+            font-weight: 800;
+            color: var(--coral);
+            line-height: 1.05;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .hero-sub {
+            font-size: clamp(15px, 2.5vw, 18px);
+            color: var(--dim);
+            margin-bottom: 36px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--coral);
+            color: #fff;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            text-decoration: none;
+            transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+            box-shadow: 0 4px 16px var(--coral-glow);
+        }
+        .btn:hover {
+            background: var(--coral-dark);
+            box-shadow: 0 6px 24px rgba(200,90,74,0.35);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 56px;
+            padding-top: 36px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .stat { text-align: center; }
+        .stat-n { font-size: 28px; color: var(--coral); font-weight: 800; line-height: 1; }
+        .stat-l { font-size: 11px; color: var(--dim); letter-spacing: 0.8px; text-transform: uppercase; margin-top: 5px; }
+
+        /* ── Feature cards ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 32px;
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+        .card:hover {
+            box-shadow: 0 4px 20px rgba(200,90,74,0.10);
+            transform: translateY(-2px);
+        }
+        .card-icon { font-size: 28px; margin-bottom: 14px; }
+        .card-title { color: var(--text); font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+        .card-body { color: var(--dim); font-size: 14px; line-height: 1.6; }
+
+        /* ── Steps (How it works) ── */
+        .steps { margin-top: 32px; display: flex; flex-direction: column; gap: 0; }
+        .step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--coral);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .step-title { color: var(--text); font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+        .step-body { color: var(--dim); font-size: 14px; line-height: 1.6; }
+
+        /* ── FAQ ── */
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            cursor: pointer;
+            background: var(--card-bg);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text);
+            user-select: none;
+            transition: background 0.15s;
+        }
+        .faq-q:hover { background: var(--cream-dark); }
+        .faq-arrow {
+            color: var(--coral);
+            font-size: 13px;
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .faq-item.open .faq-arrow { transform: rotate(90deg); }
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.28s ease, padding 0.28s ease;
+            font-size: 14px;
+            color: var(--dim);
+            line-height: 1.75;
+            padding: 0 20px;
+            background: var(--cream);
+        }
+        .faq-item.open .faq-a { max-height: 320px; padding: 16px 20px; }
+
+        /* ── Contact ── */
+        .contact-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 32px;
+            display: inline-block;
+            max-width: 480px;
+        }
+        .contact-label {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--dim);
+            margin-bottom: 10px;
+        }
+        .contact-email {
+            display: block;
+            color: var(--coral);
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            word-break: break-all;
+        }
+        .contact-email:hover { text-decoration: underline; }
+        .contact-note { font-size: 13px; color: var(--dim); line-height: 1.65; }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 28px;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--dim);
+            background: var(--cream-mid);
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--cream-dark);
+            border-top: 1px solid var(--border);
+            padding: 36px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--dim);
+        }
+        footer a { color: var(--dim); }
+        footer a:hover { color: var(--coral); text-decoration: none; }
+        .footer-links { margin-bottom: 12px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                top: 56px; left: 0; right: 0;
+                background: rgba(255,248,242,0.98);
+                border-bottom: 1px solid var(--border);
+                padding: 16px 24px 24px;
+                gap: 18px;
+                z-index: 99;
+            }
+            .nav-toggle { display: block; }
+            section { padding: 64px 16px; }
+            .hero-stats { gap: 28px; }
+            .contact-box { max-width: 100%; width: 100%; }
+            .step { gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav id="nav">
+    <div class="nav-inner">
+        <a href="#home" class="nav-brand">Adore that Dish</a>
+        <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#how">How it Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#support">Support</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="home">
+    <div class="hero">
+        <img src="icon.png" alt="Adore that Dish app icon" class="hero-icon">
+        <h1 class="hero-title">Adore&nbsp;that&nbsp;Dish</h1>
+        <p class="hero-sub">
+            Scan any restaurant menu with your camera.<br>
+            Log meals, add photos, rate your favourites.<br>
+            Your personal dining journal, always in your pocket.
+        </p>
+        <a href="https://apps.apple.com/app/adore-that-dish" class="btn">Download on the App Store</a>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-n">📷</div>
+                <div class="stat-l">Scan Menus</div>
+            </div>
+            <div class="stat">
+                <div class="stat-n">⭐️</div>
+                <div class="stat-l">Rate Dishes</div>
+            </div>
+            <div class="stat">
+                <div class="stat-n">📍</div>
+                <div class="stat-l">Find Nearby</div>
+            </div>
+            <div class="stat">
+                <div class="stat-n">0</div>
+                <div class="stat-l">Data Collected</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── About ── -->
+<section id="about">
+    <div class="inner">
+        <h2>About the App</h2>
+        <p>
+            <strong>Adore that Dish</strong> is a personal dining journal that lives in your pocket. Point your camera at any restaurant menu — printed, handwritten, or on a chalkboard — and the app reads it, structures it, and saves it to your personal collection. No typing required.
+        </p>
+        <p>
+            Once a menu is saved, you can log meals against individual dishes: add a star rating, jot down a note, and attach a photo. Over time you build a rich record of everywhere you've eaten and everything you've loved.
+        </p>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">📸</div>
+                <div class="card-title">Scan Any Menu</div>
+                <div class="card-body">Point your camera at a menu page — or add multiple pages for long menus — and the app extracts dish names, descriptions, prices, and sections automatically using on-device OCR.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🤖</div>
+                <div class="card-title">AI-Powered Extraction</div>
+                <div class="card-body">Choose between Claude, DeepSeek, or fully on-device parsing. The on-device Two-Pass method handles most menus without sending anything to a server.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">⭐️</div>
+                <div class="card-title">Log Every Meal</div>
+                <div class="card-body">Tap a dish to log a dining entry: 1–5 stars, a date, personal notes, and an optional photo. See your full history and average rating for any dish at a glance.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <div class="card-title">Discover Nearby</div>
+                <div class="card-body">The Nearby tab uses Apple Maps to show restaurants around you — both places you've already visited and new ones to explore. No third-party map SDK, no account needed.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔍</div>
+                <div class="card-title">Search &amp; Filter</div>
+                <div class="card-body">Search across menu items by name or description. Filter to only the dishes you've tried. Browse by category, sorted and grouped exactly as the menu intended.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🔒</div>
+                <div class="card-title">Private by Design</div>
+                <div class="card-body">No account. No sign-in. All your restaurants, menus, and meals are stored locally on your device using Apple's SwiftData framework. Nothing is shared without your knowledge.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── How it Works ── -->
+<section id="how">
+    <div class="inner">
+        <h2>How it Works</h2>
+        <p>From camera to saved menu in under a minute.</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                    <div class="step-title">Find or add a restaurant</div>
+                    <div class="step-body">Use the Nearby tab to discover restaurants around you via Apple Maps, or add one manually by name and address. Your saved places are always a tap away in My Places.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                    <div class="step-title">Photograph the menu</div>
+                    <div class="step-body">Tap Scan Menu and photograph each page of the menu. Add as many pages as you need — the app processes them all together. Works in low light and with multiple languages including Chinese.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                    <div class="step-title">Review the extracted items</div>
+                    <div class="step-body">The app presents the extracted dishes, prices, and sections for your review. Deselect anything that was misread, rename sections or dishes if needed, then tap Save.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                    <div class="step-title">Log a meal</div>
+                    <div class="step-body">After dining, tap any saved dish and hit Log Meal. Give it 1–5 stars, add a note and a photo if you like. Your dining history for that dish builds up over time.</div>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-num">5</div>
+                <div>
+                    <div class="step-title">Build your collection</div>
+                    <div class="step-body">Over time your personal dining journal grows — every restaurant, every menu, every meal, all in one place. Filter to tried dishes to quickly remember what you've loved.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section id="faq">
+    <div class="inner">
+        <h2>FAQ</h2>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Do I need an account to use the app?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">No account, no sign-in, no registration of any kind. Everything is stored locally on your device. Just download and start scanning.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Does menu scanning require an internet connection?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">The OCR step (reading text from your photo) always runs on-device and works offline. The AI extraction step depends on which method you choose in Settings: the On-Device method works fully offline; Claude and DeepSeek require an internet connection to reach their respective APIs.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>What AI providers does it support?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Three options: Claude (Anthropic), DeepSeek, and On-Device. Claude and DeepSeek require you to enter your own API key in Settings — the key is stored securely in the iOS Keychain and is only used to call the provider's API. The On-Device method uses a rules-based parser that runs entirely on your device, no key required.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Does the app send my menu photos to the cloud?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Photos are never sent anywhere. OCR runs on-device (Apple Vision), producing plain text. When using Claude or DeepSeek, only the extracted text — not the photo — is sent to the AI provider for structuring. When using the On-Device method, nothing leaves your device at all.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Can I add restaurants and menu items manually?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Yes. You can add a restaurant by name and address without scanning, and you can add individual menu items manually from the restaurant detail screen. Manual and scanned items work identically — you can log meals, add photos, and rate either type.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>The scan didn't pick up some dishes correctly — what can I do?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">The review screen before saving lets you deselect, rename, or correct any item. For menus that consistently parse poorly, try switching the parsing method in Settings — Two-Pass works best for most menus, while Price-Anchor handles menus where prices appear in a separate right-hand column. You can also add any missing items manually after saving.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>What iOS version is required?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Adore that Dish requires iOS 18.0 or later. It is designed for iPhone and works in portrait orientation.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Is the app free?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Check the App Store listing for the current price. There are no in-app purchases, no subscriptions, and no ads. The On-Device parsing method is fully free to use; the Claude and DeepSeek methods require your own API key from those providers, billed directly by them at their standard rates.</div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Privacy ── -->
+<section id="privacy">
+    <div class="inner">
+        <h2>Privacy Policy</h2>
+        <p><strong>Effective date: June 2026 &nbsp;·&nbsp; Published by Frank Neumann</strong></p>
+        <p>Adore that Dish is built around a simple principle: your dining data is yours. The app does not collect, sell, or share your personal information.</p>
+
+        <h3>Data stored on your device</h3>
+        <p>All restaurants, menu items, meal logs, ratings, notes, and photos are stored locally on your device using Apple's SwiftData framework. This data never leaves your device except as part of a standard iCloud or iTunes backup, which you control entirely through your iOS settings.</p>
+
+        <h3>Location</h3>
+        <p>Location access is used only to show nearby restaurants in the Nearby tab. Your location is processed on-device by Apple MapKit and is never transmitted to us or stored.</p>
+
+        <h3>Camera &amp; Photos</h3>
+        <p>Camera access is used to photograph menus and dishes. Photo library access is used to pick photos from your library for the same purposes. Photos are stored only on your device and are never transmitted to us.</p>
+
+        <h3>AI menu extraction (Claude &amp; DeepSeek)</h3>
+        <p>When you choose Claude or DeepSeek as your AI provider, the text extracted from your menu photos is sent to that provider's API to be structured into dish names, prices, and descriptions. This text is sent using your own API key and is subject to that provider's privacy policy and terms of service. We have no access to this data and do not store it. Menu photos are never transmitted — only the extracted text.</p>
+
+        <h3>On-Device parsing</h3>
+        <p>The On-Device parsing method processes everything locally using a rules-based parser and Apple's on-device OCR. Nothing is sent to any external service.</p>
+
+        <h3>API keys</h3>
+        <p>If you enter an API key for Claude or DeepSeek, it is stored in the iOS Keychain on your device. It is never transmitted to us and is used only to authenticate requests you initiate directly to those providers.</p>
+
+        <h3>This website</h3>
+        <p>This page uses no cookies, no analytics, and no third-party scripts. No personal data is collected by visiting it.</p>
+
+        <h3>Contact</h3>
+        <p>Privacy questions? Email <a href="mailto:support@adorethatdish-app.fneumann.com">support@adorethatdish-app.fneumann.com</a> and we'll respond promptly.</p>
+    </div>
+</section>
+
+<!-- ── Support ── -->
+<section id="support">
+    <div class="inner">
+        <h2>Support</h2>
+        <p>
+            Found a bug or have a question not answered above? Every message is read and used to improve the app. Your feedback genuinely matters.
+        </p>
+
+        <div class="contact-box">
+            <div class="contact-label">Get in touch</div>
+            <a href="mailto:support@adorethatdish-app.fneumann.com" class="contact-email">support@adorethatdish-app.fneumann.com</a>
+            <p class="contact-note">
+                When reporting a scanning issue, it helps to include your <strong>iOS version</strong>, <strong>device model</strong>, which <strong>parsing method</strong> you were using (Settings → On-Device → Parsing Method), and ideally a description of the menu layout. Screenshots are always welcome.
+            </p>
+        </div>
+
+        <div class="badge">
+            <span>🔒</span>
+            <span>This website uses no cookies and collects no personal data.</span>
+        </div>
+    </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+    <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#how">How it Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#support">Support</a>
+    </div>
+    <p>&copy; 2026 Frank Neumann &nbsp;·&nbsp; All rights reserved</p>
+</footer>
+
+<script>
+    function toggleNav() {
+        document.getElementById('navLinks').classList.toggle('open');
+    }
+    document.querySelectorAll('#navLinks a').forEach(a =>
+        a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'))
+    );
+
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+    }
+
+    const allSections = document.querySelectorAll('section[id]');
+    const allNavLinks = document.querySelectorAll('#navLinks a');
+    allSections.forEach(s => new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const id = e.target.id;
+                allNavLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+            }
+        });
+    }, { rootMargin: '-35% 0px -60% 0px' }).observe(s));
+</script>
+
+</body>
+</html>

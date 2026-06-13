@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.VolumeIcon.icns
+.env.local
+.idea
+
+# Editor
+*.swp
+*.swo
+*~
+.vscode/
