@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Adore that Dish – Restaurant Menu Scanner &amp; Meal Journal for iPhone</title>
-    <meta name="description" content="Adore that Dish lets you scan restaurant menus with your camera, log meals with star ratings and photos, and discover great food nearby. Free on the App Store.">
-    <meta name="keywords" content="Adore that Dish, restaurant menu scanner, meal journal iPhone, menu OCR, dining log, food app iOS">
+    <meta name="description" content="Adore that Dish lets you scan restaurant menus with your camera, log meals with half-star ratings, photos, and reviews, and discover great food nearby. Free on the App Store.">
+    <meta name="keywords" content="Adore that Dish, restaurant menu scanner, meal journal iPhone, menu OCR, dining log, restaurant reviews, food app iOS, Apple Intelligence">
     <meta name="author" content="Frank Neumann">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Adore that Dish – Restaurant Menu Scanner &amp; Meal Journal">
-    <meta property="og:description" content="Scan menus, log meals, track your favourites. A personal dining journal for iPhone.">
+    <meta property="og:description" content="Scan menus, log meals, write reviews, track your favourites. A personal dining journal for iPhone.">
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -20,13 +20,13 @@
         "@context": "https://schema.org",
         "@type": "MobileApplication",
         "name": "Adore that Dish",
-        "description": "Restaurant menu scanner and meal journal for iPhone. Scan menus with your camera, log meals with ratings and photos, and find great restaurants nearby.",
+        "description": "Restaurant menu scanner and meal journal for iPhone. Scan menus with your camera, log meals with half-star ratings, photos, and reviews, and find great restaurants nearby.",
         "applicationCategory": "FoodApplication",
-        "operatingSystem": "iOS 18.0+",
+        "operatingSystem": "iOS 26.5+",
         "publisher": {
             "@type": "Person",
             "name": "Frank Neumann",
-            "email": "support@adorethatdish-app.fneumann.com"
+            "email": "fneumann@gmail.com"
         }
     }
     </script>
@@ -442,27 +442,47 @@
             <div class="card">
                 <div class="card-icon">🤖</div>
                 <div class="card-title">AI-Powered Extraction</div>
-                <div class="card-body">Choose between Claude, DeepSeek, or fully on-device parsing. The on-device Two-Pass method handles most menus without sending anything to a server.</div>
+                <div class="card-body">Choose between Claude, DeepSeek, or fully on-device parsing — including Apple Intelligence on supported iPhones. On-device methods handle most menus without sending anything to a server.</div>
             </div>
             <div class="card">
                 <div class="card-icon">⭐️</div>
                 <div class="card-title">Log Every Meal</div>
-                <div class="card-body">Tap a dish to log a dining entry: 1–5 stars, a date, personal notes, and an optional photo. See your full history and average rating for any dish at a glance.</div>
+                <div class="card-body">Tap a dish to log a dining entry: a precise half-star rating (0.5–5), a date, personal notes, and an optional photo. See your full history and average rating for any dish at a glance.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <div class="card-title">Rate the Whole Restaurant</div>
+                <div class="card-body">Beyond individual dishes, write a full restaurant review: an overall rating plus service, cleanliness, atmosphere, and value. Dictate your notes with your voice instead of typing.</div>
             </div>
             <div class="card">
                 <div class="card-icon">📍</div>
                 <div class="card-title">Discover Nearby</div>
-                <div class="card-body">The Nearby tab uses Apple Maps to show restaurants around you — both places you've already visited and new ones to explore. No third-party map SDK, no account needed.</div>
+                <div class="card-body">The Nearby tab shows restaurants around you — places you've already visited and new ones to explore, automatically tagged by cuisine. Switch to a full map view anytime from My Places.</div>
             </div>
             <div class="card">
                 <div class="card-icon">🔍</div>
                 <div class="card-title">Search &amp; Filter</div>
-                <div class="card-body">Search across menu items by name or description. Filter to only the dishes you've tried. Browse by category, sorted and grouped exactly as the menu intended.</div>
+                <div class="card-body">Search across menu items by name or description, filter to only the dishes you've tried, and browse by category. Every dish is also indexed in iOS Spotlight, so you can search and jump straight to it from your Home Screen.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📤</div>
+                <div class="card-title">Share via AirDrop</div>
+                <div class="card-body">Already scanned a menu? Share the restaurant and its entire dish list with a friend over AirDrop — they can import it straight into their own copy of the app in one tap.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <div class="card-title">Home Screen Widget</div>
+                <div class="card-body">Add the widget to your Home Screen to see your top-rated dishes at the nearest restaurant you've saved, without even opening the app.</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <div class="card-title">Available in Four Languages</div>
+                <div class="card-body">The entire app is localized in English, German, Spanish, and Simplified Chinese, and follows your device's language automatically.</div>
             </div>
             <div class="card">
                 <div class="card-icon">🔒</div>
                 <div class="card-title">Private by Design</div>
-                <div class="card-body">No account. No sign-in. All your restaurants, menus, and meals are stored locally on your device using Apple's SwiftData framework. Nothing is shared without your knowledge.</div>
+                <div class="card-body">No account. No sign-in. All your restaurants, menus, reviews, and meals are stored locally on your device using Apple's SwiftData framework. Nothing is shared without your knowledge.</div>
             </div>
         </div>
     </div>
@@ -500,7 +520,7 @@
                 <div class="step-num">4</div>
                 <div>
                     <div class="step-title">Log a meal</div>
-                    <div class="step-body">After dining, tap any saved dish and hit Log Meal. Give it 1–5 stars, add a note and a photo if you like. Your dining history for that dish builds up over time.</div>
+                    <div class="step-body">After dining, tap any saved dish and hit Log Meal. Give it a half-star rating, add a note and a photo if you like — or write a full review of the restaurant itself. Your dining history for that dish builds up over time.</div>
                 </div>
             </div>
             <div class="step">
@@ -540,7 +560,7 @@
                 <span>What AI providers does it support?</span>
                 <span class="faq-arrow">▶</span>
             </div>
-            <div class="faq-a">Three options: Claude (Anthropic), DeepSeek, and On-Device. Claude and DeepSeek require you to enter your own API key in Settings — the key is stored securely in the iOS Keychain and is only used to call the provider's API. The On-Device method uses a rules-based parser that runs entirely on your device, no key required.</div>
+            <div class="faq-a">Three providers: Claude (Anthropic), DeepSeek, and On-Device. Claude and DeepSeek require you to enter your own API key in Settings — the key is stored securely in the iOS Keychain and is only used to call the provider's API. On-Device requires no key and offers a choice of local parsing methods, including Apple Intelligence on supported iPhones — the app picks the best on-device method for your hardware automatically.</div>
         </div>
 
         <div class="faq-item">
@@ -572,7 +592,39 @@
                 <span>What iOS version is required?</span>
                 <span class="faq-arrow">▶</span>
             </div>
-            <div class="faq-a">Adore that Dish requires iOS 18.0 or later. It is designed for iPhone and works in portrait orientation.</div>
+            <div class="faq-a">Adore that Dish requires iOS 26.5 or later. It is designed for iPhone and works in portrait orientation.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Can I rate a restaurant as a whole, not just individual dishes?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Yes. Alongside logging individual meals, you can write a restaurant review with an overall rating plus separate ratings for service, cleanliness, atmosphere, and value. Notes can be typed or dictated with your voice.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Can I share a restaurant I've scanned with someone else?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Yes, via AirDrop. Share a restaurant from its detail screen and the recipient can import the restaurant along with its entire scanned menu directly into their own copy of the app — no account or server involved, the transfer happens device-to-device.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>Is there a Home Screen widget?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">Yes. Add the Adore that Dish widget to your Home Screen to see your top-rated dishes at the nearest restaurant you've saved, updated automatically as your location changes.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+                <span>What languages does the app support?</span>
+                <span class="faq-arrow">▶</span>
+            </div>
+            <div class="faq-a">English, German, Spanish, and Simplified Chinese. The app automatically follows the language set on your device — no manual switch needed.</div>
         </div>
 
         <div class="faq-item">
@@ -589,14 +641,20 @@
 <section id="privacy">
     <div class="inner">
         <h2>Privacy Policy</h2>
-        <p><strong>Effective date: June 2026 &nbsp;·&nbsp; Published by Frank Neumann</strong></p>
+        <p><strong>Effective date: July 2026 &nbsp;·&nbsp; Published by Frank Neumann</strong></p>
         <p>Adore that Dish is built around a simple principle: your dining data is yours. The app does not collect, sell, or share your personal information.</p>
 
         <h3>Data stored on your device</h3>
-        <p>All restaurants, menu items, meal logs, ratings, notes, and photos are stored locally on your device using Apple's SwiftData framework. This data never leaves your device except as part of a standard iCloud or iTunes backup, which you control entirely through your iOS settings.</p>
+        <p>All restaurants, menu items, meal logs, ratings, restaurant reviews, notes, and photos are stored locally on your device using Apple's SwiftData framework. This data never leaves your device except as part of a standard iCloud or iTunes backup, which you control entirely through your iOS settings, or when you explicitly choose to share a restaurant via AirDrop.</p>
 
         <h3>Location</h3>
-        <p>Location access is used only to show nearby restaurants in the Nearby tab. Your location is processed on-device by Apple MapKit and is never transmitted to us or stored.</p>
+        <p>Location access is used to show nearby restaurants in the Nearby tab and to power the Home Screen widget. Your location is processed on-device and is never transmitted to us or stored on any server we operate.</p>
+
+        <h3>Home Screen widget</h3>
+        <p>The widget reads a small snapshot of your nearby saved restaurant and its top dishes from a local App Group container shared only between the app and the widget on your device. This data never leaves your device.</p>
+
+        <h3>AirDrop sharing</h3>
+        <p>Sharing a restaurant sends its data (name, address, menu, and coordinates) directly to the recipient's device over AirDrop's peer-to-peer connection. This transfer does not pass through any server we operate.</p>
 
         <h3>Camera &amp; Photos</h3>
         <p>Camera access is used to photograph menus and dishes. Photo library access is used to pick photos from your library for the same purposes. Photos are stored only on your device and are never transmitted to us.</p>
@@ -605,7 +663,7 @@
         <p>When you choose Claude or DeepSeek as your AI provider, the text extracted from your menu photos is sent to that provider's API to be structured into dish names, prices, and descriptions. This text is sent using your own API key and is subject to that provider's privacy policy and terms of service. We have no access to this data and do not store it. Menu photos are never transmitted — only the extracted text.</p>
 
         <h3>On-Device parsing</h3>
-        <p>The On-Device parsing method processes everything locally using a rules-based parser and Apple's on-device OCR. Nothing is sent to any external service.</p>
+        <p>The On-Device provider processes everything locally using a rules-based parser and Apple's on-device OCR, or — on supported iPhones — Apple's on-device Apple Intelligence model. Either way, nothing is sent to any external service.</p>
 
         <h3>API keys</h3>
         <p>If you enter an API key for Claude or DeepSeek, it is stored in the iOS Keychain on your device. It is never transmitted to us and is used only to authenticate requests you initiate directly to those providers.</p>
@@ -614,7 +672,7 @@
         <p>This page uses no cookies, no analytics, and no third-party scripts. No personal data is collected by visiting it.</p>
 
         <h3>Contact</h3>
-        <p>Privacy questions? Email <a href="mailto:support@adorethatdish-app.fneumann.com">support@adorethatdish-app.fneumann.com</a> and we'll respond promptly.</p>
+        <p>Privacy questions? Email <a href="mailto:fneumann@gmail.com">fneumann@gmail.com</a> and we'll respond promptly.</p>
     </div>
 </section>
 
@@ -628,7 +686,7 @@
 
         <div class="contact-box">
             <div class="contact-label">Get in touch</div>
-            <a href="mailto:support@adorethatdish-app.fneumann.com" class="contact-email">support@adorethatdish-app.fneumann.com</a>
+            <a href="mailto:fneumann@gmail.com" class="contact-email">fneumann@gmail.com</a>
             <p class="contact-note">
                 When reporting a scanning issue, it helps to include your <strong>iOS version</strong>, <strong>device model</strong>, which <strong>parsing method</strong> you were using (Settings → On-Device → Parsing Method), and ideally a description of the menu layout. Screenshots are always welcome.
             </p>
